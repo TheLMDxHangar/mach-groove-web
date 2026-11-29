@@ -5,6 +5,38 @@
 (function () {
   'use strict';
 
+  // ---------- B-0101: T-minus day count in the hero ----------
+  // Counts the visitor's own calendar days to launch (local midnight to local
+  // midnight), so it never shows a half day or a negative. The page's HTML
+  // already says "LAUNCH 12.06.26" for no-JS visitors and the first paint.
+  // Dom (B-0101): mission-clock style, a two-digit count and LAUNCH 12.06.26.
+  // Test any date with ?today=YYYY-MM-DD (e.g. ?today=2026-12-05).
+  var tminus = document.querySelector('.tminus[data-launch]');
+  if (tminus) {
+    var ymd = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+    var launch = ymd(tminus.getAttribute('data-launch'));
+    var fake = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+    var nb = '\u00a0';                                  // no-break space: the date and the count never split across lines
+    var label = 'LAUNCH' + nb + '12.06.26';
+    var two = function (n) { return n < 10 ? '0' + n : String(n); };
+    var paintCount = function () {
+      var now = fake ? ymd(fake[1]) : new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((launch - today) / 86400000);   // round: DST days are 23/25 h
+      var text;
+      if (days > 1) text = 'T-MINUS' + nb + two(days) + nb + 'DAYS · ' + label;
+      else if (days === 1) text = 'T-MINUS' + nb + '01' + nb + 'DAY · ' + label;
+      else if (days === 0) text = 'T-MINUS' + nb + '00 · WE HAVE LIFTOFF';
+      else text = 'LIFTOFF' + nb + '12.06.26';                      // after launch, until the App Store line replaces it
+      tminus.textContent = text;
+      if (!fake) {                                           // repaint just after the next local midnight
+        var next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1, 0, 0, 5);
+        setTimeout(paintCount, Math.min(next - new Date(), 2147483647));
+      }
+    };
+    paintCount();
+  }
+
   // ---------- B-0096: GP's cut-outs ----------
   // Show each cut-out only once it is fully decoded, so a browser never paints
   // it half-done (a dark box where his transparent background should be).

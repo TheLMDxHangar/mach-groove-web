@@ -5,7 +5,7 @@ own. Raw input for the "head of marketing" chat prompt. Add as we go.
 
 ## Brand facts (don't re-derive)
 - Product: Mach Groove, iOS, moves playlists between Apple Music / YouTube Music / YouTube, both ways. Spotify is switched off for launch: don't name it in copy.
-- Company: LMDx Tech. Launch target: Holiday 2026 on the App Store (Thu Nov 19, 2026).
+- Company: LMDx Tech. Launch date: Sun December 6, 2026 on the App Store (B-0101; was Holiday 2026 / Nov 19). The site hero counts the days down.
 - Voice: mission-control. LAUNCH (the verb), MISSION (a run), PAYLOAD, TARGET LOCKED, mission log (IV-0064 retired beam, transfer and sequence); the user is "the pilot".
 - Palette: deep space #101026, mach blue rgb(100,210,255), mach pink, mach green, mach flame.
 - Type: Space Grotesk + JetBrains Mono.
