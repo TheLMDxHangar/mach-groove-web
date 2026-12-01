@@ -693,6 +693,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
 }
 .footer__brand { display: inline-flex; align-items: center; gap: .6rem; font-size: .75rem; color: var(--text-dim); }
 .footer__brand img { border-radius: 50%; }
+.footer__say { color: var(--text-faint); letter-spacing: .04em; margin-left: .15rem; white-space: nowrap; }   /* B-0106: how to say the name */
 .footer__links { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
 .footer__links a { color: var(--text-dim); }
 .footer__links a:hover { color: var(--text); }
