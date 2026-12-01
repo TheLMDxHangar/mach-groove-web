@@ -123,12 +123,12 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
   min-height: 64px;
 }
 
-.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); flex: none; }
 .brand:hover { text-decoration: none; }
 .brand:hover .brand__word { color: var(--mach-blue); }
 .brand__mark { width: 40px; height: 40px; border-radius: 50%; }
 /* Dom (2026-09-06): one colour — the two-tone read like a gradient. Blue on hover only. */
-.brand__word { font-weight: 700; letter-spacing: .12em; font-size: .95rem; transition: color .2s; }
+.brand__word { font-weight: 700; letter-spacing: .12em; font-size: .95rem; transition: color .2s; white-space: nowrap; }   /* B-0105: stays one line with five nav links */
 
 .nav__menu { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); }
 
@@ -760,6 +760,9 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
 .meet__quote { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 0; }
 .meet__quote q { color: var(--text); font-size: .97rem; line-height: 1.45; padding-left: .9rem; border-left: 2px solid var(--mach-blue); quotes: "\201C" "\201D"; }
 .meet__quote .gp-face { --gp-face: 48px; }
+/* B-0105: GP's own accounts under his quote. */
+.meet__follow { margin-top: 1.5rem; }
+.meet__body .meet__follow-label { font-size: .68rem; letter-spacing: .12em; color: var(--mach-blue); margin: 0 0 .6rem; }
 
 /* GP's face, winking the way the app's coach tips do (CoachMarkOverlay):
    the wink frame sits under the open one; every 2.46 s the open frame drops
@@ -819,6 +822,56 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
 @keyframes gp-reveal { to { opacity: 1; } }
 
 /* --------------------------------------------------------------------------
+   Media page (B-0105) — the commercials, played from the Mach Groove
+   YouTube channel. js/media.js builds the cards.
+   -------------------------------------------------------------------------- */
+.media-page { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem); }
+.media-head { margin-bottom: 2.5rem; }
+.media-head .section-title { margin-bottom: .8rem; }
+.media-lede { color: var(--text-dim); max-width: 52ch; margin-bottom: 1.6rem; }
+.media-head .gp-line { margin-bottom: 1.4rem; }
+.media-channel { display: inline-block; font-size: .78rem; color: var(--mach-blue); border: 1px solid var(--mach-blue); border-radius: 8px; padding: .55rem .9rem; }
+.media-channel:hover { text-decoration: none; background: rgba(100,210,255,.08); }
+.media-channel[hidden] { display: none; }   /* until CHANNEL_URL is set in js/media.js */
+
+.spot { border-radius: var(--radius); background: var(--panel); border: 1px solid rgba(255,255,255,.07); overflow: hidden; }
+.spot__screen { position: relative; aspect-ratio: 16 / 9; background: #0b0b1e; }
+.spot__screen iframe, .spot__play, .spot__play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.spot__play { padding: 0; background: none; cursor: pointer; }
+.spot__play img { object-fit: cover; }
+.spot__icon { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(16,16,38,.8); border: 2px solid var(--mach-blue); }
+.spot__icon::after { content: ""; position: absolute; left: 25px; top: 19px; border-style: solid; border-width: 13px 0 13px 20px; border-color: transparent transparent transparent var(--mach-blue); }
+.spot__play:hover .spot__icon, .spot__play:focus-visible .spot__icon { background: var(--mach-blue); }
+.spot__play:hover .spot__icon::after, .spot__play:focus-visible .spot__icon::after { border-left-color: var(--deep-space); }
+/* Not out yet: deep space, a faint beam, and the label. */
+.spot__screen.is-soon {
+  display: flex; align-items: center; justify-content: center;
+  background:
+    linear-gradient(90deg, transparent 8%, rgba(100,210,255,.35) 40%, rgba(255,45,255,.35) 60%, transparent 92%) center 62% / 100% 1px no-repeat,
+    radial-gradient(420px 220px at 70% 20%, rgba(175,82,222,.22), transparent 70%),
+    #0d0d24;
+}
+.spot__soon { font-size: .72rem; letter-spacing: .2em; color: var(--mach-blue); border: 1px solid var(--panel-border); border-radius: 999px; padding: .4rem .8rem; background: rgba(16,16,38,.7); }
+.spot__info { padding: 1.1rem 1.2rem 1.3rem; }
+.spot__meta { font-size: .68rem; color: var(--mach-blue); margin: 0 0 .35rem; }
+.spot__title { font-size: 1.1rem; font-weight: 600; margin: 0 0 .35rem; }
+.spot__blurb { color: var(--text-dim); font-size: .95rem; margin: 0; }
+.spot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+
+/* The toggle: two segments with a sliding thumb, like an iOS segmented
+   control. A locked segment shows, dimmed, and can't be picked. */
+.seg { --seg-index: 0; position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 420px); margin: 0 0 2.25rem; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+.seg::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9px; background: rgba(100,210,255,.16); border: 1px solid var(--panel-border); transform: translateX(calc(var(--seg-index) * 100%)); transition: transform .25s ease; }
+.seg__btn { position: relative; z-index: 1; min-height: 44px; border: 0; border-radius: 9px; background: none; color: var(--text-dim); font-size: .78rem; letter-spacing: .12em; cursor: pointer; }
+.seg__btn[aria-selected="true"] { color: var(--mach-blue); }
+.seg__btn.is-locked { color: var(--text-faint); cursor: not-allowed; }
+.seg__btn.is-locked::before { content: "\25CF"; font-size: .5rem; margin-right: .5em; vertical-align: .2em; color: var(--mach-amber); }
+.seg__btn:focus-visible { outline: 2px solid var(--mach-blue); outline-offset: 2px; }
+/* Shelves: one row of cards per kind of spot. */
+.spot-shelf + .spot-shelf { margin-top: 2.5rem; }
+.spot-shelf__title { font-size: .78rem; color: var(--text-dim); letter-spacing: .14em; margin: 0 0 1rem; }
+
+/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
@@ -832,15 +885,9 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
   .footer__copy { margin-left: 0; }
 }
 
-@media (max-width: 720px) {
-  .meet { grid-template-columns: 1fr; gap: 0; padding: 0 1.25rem; }
-  .meet__art { height: 280px; min-height: 0; align-self: auto; order: -1; }
-  .meet__art picture { top: 1rem; }
-  .meet__body { padding: .5rem 0 1.75rem; }
-  .gp-line { align-items: flex-start; }
-  .gp-line .gp-face { --gp-face: 52px; }
-  .gp-line__say { font-size: .95rem; }
-  .gp-line__say::before { top: 22px; }
+/* B-0105: five nav links plus the CTA need ~920px, so the menu folds into the
+   hamburger below 920px (was 720px). */
+@media (max-width: 920px) {
   .nav__toggle { display: flex; }
   .nav__menu {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -855,6 +902,17 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
   .nav__links a { display: block; padding: .7rem 0; font-size: 1.05rem; }
   .nav__links a::after { display: none; }
   .nav__cta { align-self: flex-start; margin-top: .5rem; }
+}
+
+@media (max-width: 720px) {
+  .meet { grid-template-columns: 1fr; gap: 0; padding: 0 1.25rem; }
+  .meet__art { height: 280px; min-height: 0; align-self: auto; order: -1; }
+  .meet__art picture { top: 1rem; }
+  .meet__body { padding: .5rem 0 1.75rem; }
+  .gp-line { align-items: flex-start; }
+  .gp-line .gp-face { --gp-face: 52px; }
+  .gp-line__say { font-size: .95rem; }
+  .gp-line__say::before { top: 22px; }
 }
 
 @media (max-width: 480px) {
@@ -873,5 +931,6 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
   .beam[data-state] .beam__cup { fill: var(--mach-green); }   /* the static log ends verified */
   .card, .card:hover { transform: none; transition: none; }
   .gp-face__pair, .gp-face__open { animation: none; }   /* GP holds still, eyes open */
+  .seg::before { transition: none; }
   .js .gp-cutout img { transition: none; }
 }
