@@ -30,9 +30,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=b0106">
+  <link rel="stylesheet" href="css/styles.css?v=b0107">
   <!-- B-0096: lets the CSS hold GP's cut-outs back until they are fully decoded (no flash of a dark box). -->
   <script>document.documentElement.classList.add('js');</script>
+  <!-- B-0107: tells search engines this site is an iOS app on the App Store. No ratings until real ones exist. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Mach Groove",
+    "description": "Mach Groove moves your playlists between Apple Music and YouTube Music as songs, live audio, live performance videos, music videos or karaoke, and reports what landed, track by track.",
+    "url": "https://mach-groove.app/",
+    "image": "https://mach-groove.app/assets/logo-circle.png",
+    "operatingSystem": "iOS",
+    "applicationCategory": "MusicApplication",
+    "installUrl": "https://apps.apple.com/app/mach-groove/id6810869177",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "LMDx Technologies LLC",
+      "url": "https://lmdxtech.com/"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -413,6 +437,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=b0101b" defer></script>
+  <script src="js/main.js?v=b0107" defer></script>
 </body>
 </html>
