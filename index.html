@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mach Groove — Every playlist deserves a flight plan</title>
   <link rel="canonical" href="https://mach-groove.app/">
-  <meta name="description" content="Pick the cargo, pick the destination, pick the format. Mach Groove moves your playlists between services and reports what landed, track by track. Coming to the App Store.">
+  <meta name="description" content="Pick the cargo, pick the destination, pick the format. Mach Groove moves your playlists between Apple Music and YouTube Music and reports what landed, track by track. Out now on the App Store.">
+  <meta name="apple-itunes-app" content="app-id=6810869177">
   <meta name="theme-color" content="#101026">
   <meta name="color-scheme" content="dark">
 
@@ -13,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mach Groove">
   <meta property="og:title" content="Mach Groove — Every playlist deserves a flight plan">
-  <meta property="og:description" content="Playlists with places to go. No strings attached. Coming to iOS December 6, 2026.">
+  <meta property="og:description" content="Playlists with places to go. No strings attached. Out now on iOS.">
   <meta property="og:url" content="https://mach-groove.app/">
-  <meta property="og:image" content="https://mach-groove.app/assets/og-card.png?v=b0101b">
+  <meta property="og:image" content="https://mach-groove.app/assets/og-card.png?v=b0107">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mach Groove — Every playlist deserves a flight plan. Coming to iOS December 6, 2026.">
+  <meta property="og:image:alt" content="Mach Groove — Every playlist deserves a flight plan. Out now on iOS.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://mach-groove.app/assets/og-card.png?v=b0101b">
+  <meta name="twitter:image" content="https://mach-groove.app/assets/og-card.png?v=b0107">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=sky20261023">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=sky20261023">
@@ -29,9 +30,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=b0106">
+  <link rel="stylesheet" href="css/styles.css?v=b0107">
   <!-- B-0096: lets the CSS hold GP's cut-outs back until they are fully decoded (no flash of a dark box). -->
   <script>document.documentElement.classList.add('js');</script>
+  <!-- B-0107: tells search engines this site is an iOS app on the App Store. No ratings until real ones exist. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Mach Groove",
+    "description": "Mach Groove moves your playlists between Apple Music and YouTube Music as songs, live audio, live performance videos, music videos or karaoke, and reports what landed, track by track.",
+    "url": "https://mach-groove.app/",
+    "image": "https://mach-groove.app/assets/logo-circle.png",
+    "operatingSystem": "iOS",
+    "applicationCategory": "MusicApplication",
+    "installUrl": "https://apps.apple.com/app/mach-groove/id6810869177",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "LMDx Technologies LLC",
+      "url": "https://lmdxtech.com/"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,7 +82,7 @@
           <li><a href="#socials" data-section="socials">Socials</a></li>
           <li><a href="support/">Support</a></li>
         </ul>
-        <a class="nav__cta mono" href="#launch-alerts">GET LAUNCH ALERTS</a>
+        <a class="nav__cta mono" href="https://apps.apple.com/app/mach-groove/id6810869177">GET THE APP</a>
       </nav>
     </div>
   </header>
@@ -70,7 +95,7 @@
         <div class="hero__copy">
           <p class="eyebrow mono">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>SYSTEMS NOMINAL · <span class="tminus" data-launch="2026-12-06">LAUNCH&nbsp;12.06.26</span></span>
+            <span>SYSTEMS NOMINAL · OUT NOW ON iOS</span>
           </p>
           <h1 id="hero-title" class="hero__title">
             Every playlist deserves a flight plan.
@@ -81,16 +106,10 @@
           </p>
 
           <div class="hero__cta">
-            <!-- Text-only until the app is live: Apple licenses the Apple logo / App Store
-                 badge only for apps already on the App Store. Swap in the official
-                 "Download on the App Store" badge at launch. -->
-            <span class="badge-soon">
-              <span class="badge-soon__dot" aria-hidden="true"></span>
-              <span class="badge-soon__text">
-                <span class="badge-soon__small mono">LAUNCH 12.06.26</span>
-                <span class="badge-soon__big">iOS · App Store</span>
-              </span>
-            </span>
+            <!-- B-0107: Apple's official badge (Apple Marketing Tools), unaltered, at least 40px tall. -->
+            <a class="store-badge" href="https://apps.apple.com/app/mach-groove/id6810869177">
+              <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50">
+            </a>
           </div>
 
           <ul class="service-strip" aria-label="Supported services">
@@ -342,7 +361,7 @@
       </div>
     </section>
 
-    <!-- ============ SOCIALS + LAUNCH ALERTS ============ -->
+    <!-- ============ SOCIALS + ANDROID / SPOTIFY ALERTS ============ -->
     <section class="socials" id="socials" aria-labelledby="socials-title">
       <div class="container socials__grid">
         <div>
@@ -368,9 +387,10 @@
         </div>
 
         <form class="alerts" id="launch-alerts" action="https://mach-groove-api-1024392051564.us-central1.run.app/launch-alerts" method="post" novalidate aria-labelledby="alerts-title">
-          <p class="eyebrow mono">LAUNCH ALERTS</p>
-          <h3 id="alerts-title" class="alerts__title">Get pinged when the countdown hits zero.</h3>
-          <p class="alerts__lede">One email at launch, maybe one before. No spam, no selling your address.</p>
+          <!-- B-0107: iOS is out, so the form now only signs up for Android and Spotify news (one box at least). -->
+          <p class="eyebrow mono">NEXT STOPS</p>
+          <h3 id="alerts-title" class="alerts__title">On Android or Spotify? Get pinged when we land there.</h3>
+          <p class="alerts__lede">Tick what you use. One email when it's ready. No spam, no selling your address.</p>
           <div class="alerts__row">
             <label class="sr-only" for="alerts-email">Email address</label>
             <input class="alerts__input mono" id="alerts-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="pilot@example.com" required>
@@ -413,10 +433,10 @@
         <li><a href="mailto:hello@mach-groove.app">Contact</a></li>
       </ul>
       <p class="footer__copy mono">© <span id="year">2026</span> LMDx Tech · All systems nominal.</p>
-      <p class="footer__legal">Apple Music is a trademark of Apple Inc. YouTube and YouTube Music are trademarks of Google LLC. Mach Groove is an independent product and is not affiliated with, endorsed by, or sponsored by Apple or Google.</p>
+      <p class="footer__legal">Apple, the Apple logo, Apple Music and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. YouTube and YouTube Music are trademarks of Google LLC. Mach Groove is an independent product and is not affiliated with, endorsed by, or sponsored by Apple or Google.</p>
     </div>
   </footer>
 
-  <script src="js/main.js?v=b0101b" defer></script>
+  <script src="js/main.js?v=b0107" defer></script>
 </body>
 </html>
