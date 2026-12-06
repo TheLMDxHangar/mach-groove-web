@@ -255,26 +255,11 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
 .hero__cta { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; margin-bottom: 2rem; }
 .hero__eta { color: var(--text-faint); font-size: .75rem; margin: 0; }
 
-/* Coming-soon chip — text only, no Apple mark (see index.html note). Swap for
-   Apple's official badge at launch. */
-.badge-soon {
-  display: inline-flex; align-items: center; gap: .8rem;
-  padding: .6rem 1.15rem .6rem 1rem;
-  border-radius: 12px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid var(--panel-border);
-  color: var(--text);
-  box-shadow: 0 0 24px -8px var(--mach-blue-a);
-}
-.badge-soon__dot {
-  width: 9px; height: 9px; border-radius: 50%;
-  background: var(--mach-blue);
-  box-shadow: 0 0 0 0 var(--mach-blue-a);
-  animation: ping 2s ease-out infinite;
-}
-.badge-soon__text { display: flex; flex-direction: column; line-height: 1.15; }
-.badge-soon__small { font-size: .62rem; color: var(--mach-blue); }
-.badge-soon__big { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+/* B-0107: Apple's official "Download on the App Store" badge. Apple's rules:
+   unaltered artwork, at least 40px tall on screen, clear space around it. */
+.store-badge { display: inline-block; line-height: 0; border-radius: 10px; }
+.store-badge img { display: block; height: 50px; width: auto; }
+.store-badge:focus-visible { outline: 2px solid var(--mach-blue); outline-offset: 4px; }
 
 .service-strip {
   list-style: none; margin: 0; padding: 0;
@@ -926,7 +911,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .status-dot, .badge-soon__dot, .hero__logo, .beam__cup, .beam__exhaust rect { animation: none; }
+  .status-dot, .hero__logo, .beam__cup, .beam__exhaust rect { animation: none; }
   .terminal__log { height: auto; }   /* static full log — never clip it */
   .beam__rocket { transition: none; }
   .beam[data-state] .beam__cup { fill: var(--mach-green); }   /* the static log ends verified */
