@@ -252,7 +252,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
   margin: 1.25rem 0 2rem;
 }
 
-.hero__cta { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; margin-bottom: 2rem; }
+.hero__cta { display: flex; flex-direction: row; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin-bottom: 2rem; }
 .hero__eta { color: var(--text-faint); font-size: .75rem; margin: 0; }
 
 /* B-0107: Apple's official "Download on the App Store" badge. Apple's rules:
@@ -260,6 +260,14 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
 .store-badge { display: inline-block; line-height: 0; border-radius: 10px; }
 .store-badge img { display: block; height: 50px; width: auto; }
 .store-badge:focus-visible { outline: 2px solid var(--mach-blue); outline-offset: 4px; }
+
+/* B-0109: App Store QR beside the badge, computers only (a phone can't scan its own screen). */
+.store-qr { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--text-dim); padding-left: 1.25rem; border-left: 1px solid rgba(255,255,255,.12); }
+.store-qr img { display: block; width: 76px; height: 76px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 24px rgba(0,0,0,.35); }
+.store-qr__label { font-size: .78rem; letter-spacing: .02em; line-height: 1.6; color: var(--text-dim); }
+.store-qr__prompt { color: var(--mach-blue); }
+.store-qr:focus-visible { outline: 2px solid var(--mach-blue); outline-offset: 4px; border-radius: 12px; }
+@media (max-width: 860px), (hover: none) { .store-qr { display: none; } }
 
 .service-strip {
   list-style: none; margin: 0; padding: 0;
