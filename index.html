@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=b0107">
+  <link rel="stylesheet" href="css/styles.css?v=b0109">
   <!-- B-0096: lets the CSS hold GP's cut-outs back until they are fully decoded (no flash of a dark box). -->
   <script>document.documentElement.classList.add('js');</script>
   <!-- B-0107: tells search engines this site is an iOS app on the App Store. No ratings until real ones exist. -->
@@ -109,6 +109,12 @@
             <!-- B-0107: Apple's official badge (Apple Marketing Tools), unaltered, at least 40px tall. -->
             <a class="store-badge" href="https://apps.apple.com/app/mach-groove/id6810869177">
               <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50">
+            </a>
+            <!-- B-0109: QR to the same App Store page, for visitors on a computer. Hidden on phones and touch screens,
+                 where the badge above is one tap away. -->
+            <a class="store-qr" href="https://apps.apple.com/app/mach-groove/id6810869177">
+              <img src="assets/app-store-qr.svg" alt="QR code: scan with your iPhone camera to get Mach Groove on the App Store" width="76" height="76" loading="lazy">
+              <span class="store-qr__label mono"><span class="store-qr__prompt">&gt;</span> groove uplink<br>--to-your-iphone</span>
             </a>
           </div>
 
